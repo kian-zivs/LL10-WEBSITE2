@@ -534,10 +534,10 @@
     }
 
     .carousel {
+        position: relative;
         margin: 1.5rem auto;
         width: 100%;
         padding: 0.5rem 0;
-        display: flex;
         overflow-x: hidden;
 }
 
@@ -1236,11 +1236,19 @@
         display: none;
 }
 
+    .carousel-track {
+        display: flex;
+        width: max-content;
+        animation: spin 15s linear infinite;
+        will-change: transform;
+}
+
     .group {
         display: flex;
+        flex: 0 0 auto;
+        width: max-content;
         align-items: stretch;
         gap: 1rem;
-        animation: spin 20s infinite linear;
         padding-right: 1rem;
 }
 
@@ -1439,6 +1447,6 @@
 }
 
      @keyframes spin {
-        from {translate: 0;}
-        to {translate: -100%;}
+        from {transform: translateX(0);}
+        to {transform: translateX(-50%);}
 }
